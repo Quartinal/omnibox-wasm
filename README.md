@@ -1,0 +1,1 @@
+try `cd examples && node index.js`

@@ -1,0 +1,28 @@
+[package]
+name = "omnibox-wasm"
+version = "0.1.0"
+edition = "2021"
+description = "Chromium omnibox autocomplete algorithm reimplemented for WebAssembly"
+license = "BSD-3-Clause"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde-wasm-bindgen = "0.6"
+js-sys = "0.3"
+serde_json = "1.0.149"
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"
+
+[profile.release]
+# Optimize for size — critical for WASM delivery
+opt-level = "s"
+lto = true
+codegen-units = 1
+
+[package.metadata.wasm-pack.profile.release]
+wasm-opt = ["-Os"]
